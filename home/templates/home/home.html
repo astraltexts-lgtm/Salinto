@@ -33,15 +33,36 @@
             </option>
           {% endfor %}
         </select>
-        <button type="submit" class="sal-btn sal-btn-primary sal-search-btn">Find Companies</button>
+
+        <select name="work_setup" class="sal-input sal-filter-select" onchange="this.form.submit()">
+          <option value="">All Work Setups</option>
+          <option value="Hybrid" {% if work_setup == 'Hybrid' %}selected{% endif %}>Hybrid / Remote</option>
+          <option value="Direct" {% if work_setup == 'Direct' %}selected{% endif %}>Direct Hire</option>
+          <option value="Night" {% if work_setup == 'Night' %}selected{% endif %}>Night Differential</option>
+        </select>
+
+        <select name="has_reviews" class="sal-input sal-filter-select" onchange="this.form.submit()">
+          <option value="">All Verification Status</option>
+          <option value="1" {% if has_reviews == '1' %}selected{% endif %}>Reviewed by Employees</option>
+        </select>
+
+        <select name="has_salaries" class="sal-input sal-filter-select" onchange="this.form.submit()">
+          <option value="">All Salary Data</option>
+          <option value="1" {% if has_salaries == '1' %}selected{% endif %}>With Salary Insights</option>
+        </select>
+
+        <button type="submit" class="sal-btn sal-btn-primary sal-search-btn">Filter</button>
       </div>
 
-      {% if query or selected_industry or min_rating %}
+      {% if query or selected_industry or min_rating or has_reviews or has_salaries or work_setup %}
         <div class="sal-active-filters">
           <span>Active filters:</span>
           {% if query %}<span class="sal-filter-pill">Keyword: "{{ query }}"</span>{% endif %}
           {% if selected_industry %}<span class="sal-filter-pill">Industry: {{ selected_industry }}</span>{% endif %}
+          {% if work_setup %}<span class="sal-filter-pill">Setup: {{ work_setup }}</span>{% endif %}
           {% if min_rating %}<span class="sal-filter-pill">Min Rating: {{ min_rating }}+</span>{% endif %}
+          {% if has_reviews == '1' %}<span class="sal-filter-pill">Community: Reviewed by Employees</span>{% endif %}
+          {% if has_salaries == '1' %}<span class="sal-filter-pill">Data: Salary Insights Available</span>{% endif %}
           <a href="{% url 'home:home' %}" class="sal-clear-filters">&times; Clear all</a>
         </div>
       {% endif %}
@@ -90,7 +111,7 @@
     <div class="sal-sort-pills">
       <a href="?q={{ query }}&industry={{ selected_industry }}&sort=highest"
          class="sal-sort-pill {% if sort_by == 'highest' or not sort_by %}active{% endif %}">
-        ★ Highest Rated
+        <span class="sal-star">&#9733;</span> Highest Rated
       </a>
       <a href="?q={{ query }}&industry={{ selected_industry }}&sort=reviews"
          class="sal-sort-pill {% if sort_by == 'reviews' %}active{% endif %}">
@@ -98,7 +119,7 @@
       </a>
       <a href="?q={{ query }}&industry={{ selected_industry }}&sort=name"
          class="sal-sort-pill {% if sort_by == 'name' %}active{% endif %}">
-        A–Z
+        A-Z
       </a>
       <a href="?q={{ query }}&industry={{ selected_industry }}&sort=newest"
          class="sal-sort-pill {% if sort_by == 'newest' %}active{% endif %}">
@@ -110,7 +131,7 @@
   {% if companies %}
     <div class="sal-company-grid">
       {% for company in companies %}
-        <a href="{% url 'home:company_detail' company.pk %}" class="sal-company-card-link sal-reveal">
+        <a href="{% url 'company_detail:company_detail' company.pk %}" class="sal-company-card-link sal-reveal">
           <div class="sal-company-card">
             <div class="sal-card-top">
               <div class="sal-company-avatar">
@@ -134,7 +155,7 @@
 
             <div class="sal-rating-row">
               <span class="sal-rating-badge {% if company.rating < 3.0 %}bad{% elif company.rating < 4.0 %}warn{% endif %}">
-                ★ {{ company.rating|floatformat:1 }}
+                <span class="sal-star">&#9733;</span> {{ company.rating|floatformat:1 }}
               </span>
               <span class="sal-rating-count">
                 {{ company.review_count }} review{{ company.review_count|pluralize }}

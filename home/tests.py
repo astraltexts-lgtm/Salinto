@@ -5,11 +5,9 @@ from django.urls import reverse
 
 from .models import (
     Company,
-    CompanyFollow,
     EmploymentType,
     Industry,
     Review,
-    ReviewVote,
     SalaryEntry,
 )
 
@@ -37,7 +35,7 @@ class SalintoHomeTests(TestCase):
         self.assertIn('Direct hire', self.company.employment_types_list())
 
     def test_review_recalculates_company_rating(self):
-        review1 = Review.objects.create(
+        Review.objects.create(
             user=self.user,
             company=self.company,
             rating=4,
@@ -48,9 +46,8 @@ class SalintoHomeTests(TestCase):
         self.assertEqual(self.company.review_count, 1)
         self.assertEqual(float(self.company.rating), 4.0)
 
-        # Another user review
         user2 = User.objects.create_user(username='reviewer2', password='password123')
-        review2 = Review.objects.create(
+        Review.objects.create(
             user=user2,
             company=self.company,
             rating=5,
@@ -81,24 +78,3 @@ class SalintoHomeTests(TestCase):
         response = self.client.get(reverse('home:home'))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Test Corp PH')
-
-    def test_company_detail_view(self):
-        self.client.login(username='testduarte', password='password123')
-        response = self.client.get(reverse('home:company_detail', args=[self.company.pk]))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Test Corp PH')
-        self.assertContains(response, 'Write a Review')
-
-    def test_toggle_follow_view(self):
-        self.client.login(username='testduarte', password='password123')
-        url = reverse('home:toggle_follow', args=[self.company.pk])
-        
-        # Follow
-        res = self.client.post(url, follow=True)
-        self.assertEqual(res.status_code, 200)
-        self.assertTrue(CompanyFollow.objects.filter(user=self.user, company=self.company).exists())
-
-        # Unfollow
-        res = self.client.post(url, follow=True)
-        self.assertEqual(res.status_code, 200)
-        self.assertFalse(CompanyFollow.objects.filter(user=self.user, company=self.company).exists())

@@ -95,14 +95,14 @@
       <!-- Followed Companies Section -->
       <div class="sal-section-header sal-reveal sal-reveal-s">
         <h2>Companies You Follow</h2>
-        <span class="sal-count">{{ followed_companies|length }} company{{ followed_companies|length|pluralize:"ies" }}</span>
+        <span class="sal-count">{{ followed_companies|length }} compan{{ followed_companies|length|pluralize:"y,ies" }}</span>
       </div>
 
       {% if followed_companies %}
         <div class="sal-company-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
           {% for company in followed_companies %}
             <div class="sal-company-card sal-company-card--followed sal-reveal">
-              <a href="{% url 'home:company_detail' company.pk %}" class="sal-card-cover-link" aria-label="View {{ company.name }}"></a>
+              <a href="{% url 'company_detail:company_detail' company.pk %}" class="sal-card-cover-link" aria-label="View {{ company.name }}"></a>
               <div class="sal-card-top">
                 <div class="sal-company-avatar">{{ company.name|slice:":2"|upper }}</div>
                 <span class="sal-following-badge">
@@ -114,12 +114,12 @@
               <div class="sal-company-meta">{{ company.industry.name }} &bull; {{ company.location }}</div>
               <div class="sal-rating-row">
                 <span class="sal-rating-badge {% if company.rating < 3 %}bad{% elif company.rating < 4 %}warn{% endif %}">
-                  ★ {{ company.rating|floatformat:1 }}
+                  <span class="sal-star">&#9733;</span> {{ company.rating|floatformat:1 }}
                 </span>
                 <span class="sal-rating-count">{{ company.review_count }} review{{ company.review_count|pluralize }}</span>
               </div>
               <div style="margin-top: 1rem; display: flex; gap: 0.5rem; position: relative; z-index: 1;">
-                <form method="post" action="{% url 'home:toggle_follow' company.pk %}">
+                <form method="post" action="{% url 'company_detail:toggle_follow' company.pk %}">
                   {% csrf_token %}
                   <input type="hidden" name="next" value="{% url 'profiles:profile' %}">
                   <button type="submit" class="sal-btn sal-btn-ghost sal-btn-sm" title="Unfollow">
@@ -152,7 +152,7 @@
               <div class="sal-review-header">
                 <div>
                   <h3 style="margin-bottom: 0.2rem;">
-                    <a href="{% url 'home:company_detail' review.company.pk %}">{{ review.company.name }}</a>
+                    <a href="{% url 'company_detail:company_detail' review.company.pk %}">{{ review.company.name }}</a>
                   </h3>
                   <div class="sal-review-role">
                     <strong>{{ review.job_title }}</strong>
@@ -161,7 +161,7 @@
                 </div>
                 <div class="sal-review-meta-right">
                   <div class="sal-rating-badge {% if review.rating < 3 %}bad{% elif review.rating < 4 %}warn{% endif %}">
-                    ★ {{ review.rating }}/5
+                    <span class="sal-star">&#9733;</span> {{ review.rating }}/5
                   </div>
                   <span class="sal-review-date">{{ review.created_at|date:"M d, Y" }}</span>
                 </div>
@@ -212,7 +212,7 @@
             <tbody>
               {% for s in user_salaries %}
                 <tr>
-                  <td><strong><a href="{% url 'home:company_detail' s.company.pk %}">{{ s.company.name }}</a></strong></td>
+                  <td><strong><a href="{% url 'company_detail:company_detail' s.company.pk %}">{{ s.company.name }}</a></strong></td>
                   <td>{{ s.job_title }}</td>
                   <td>
                     {% if s.employment_type %}

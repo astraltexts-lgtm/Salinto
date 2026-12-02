@@ -116,6 +116,36 @@
   });
 })();
 
+/* ---- Prevent double submission on auth forms ----
+   A second POST after a successful login is rejected (the CSRF
+   token is rotated on login), which shows up in the browser as
+   ERR_CACHE_MISS. Disable the button after the first submit. */
+(function () {
+  function disableSubmit(form) {
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    btn.style.cursor = 'progress';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form.sal-auth-form').forEach(function (form) {
+      form.addEventListener('submit', function () { disableSubmit(form); });
+    });
+  });
+
+  // Restore the button if the page is restored from the back-forward cache.
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    document.querySelectorAll('form.sal-auth-form button[type="submit"]').forEach(function (btn) {
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.style.cursor = '';
+    });
+  });
+})();
+
 /* ---- Confirm-before-delete generic helper ---- */
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-confirm]').forEach(function (el) {

@@ -685,6 +685,11 @@ button, input, select, textarea {
 
 .sal-rating-badge.warn { background: var(--sal-warn); }
 .sal-rating-badge.bad  { background: var(--sal-bad); }
+.sal-star {
+  font-family: 'Segoe UI Symbol', 'Apple Color Emoji', 'Noto Color Emoji', serif;
+  font-style: normal;
+}
+
 
 .sal-rating-count {
   font-size: 0.82rem;
@@ -860,11 +865,12 @@ button, input, select, textarea {
 
 .sal-search-box {
   margin: 2rem auto 0 auto;
-  max-width: 680px;
+  max-width: 900px;
 }
 
 .sal-search-inputs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
 }
@@ -1572,6 +1578,23 @@ button, input, select, textarea {
   font-size: 0.86rem;
   color: var(--sal-text-muted);
   margin-bottom: 0.6rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sal-user-info-row svg {
+  flex-shrink: 0;
+}
+
+.sal-user-info-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-all;
+}
+
+.sal-user-info-row:hover span {
+  white-space: normal;
 }
 
 .sal-bio-text {

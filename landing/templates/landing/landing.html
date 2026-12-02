@@ -1,0 +1,342 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salinto | Know your worth before you sign the offer</title>
+  <meta name="description" content="Salinto is the Philippine workplace transparency platform. Read verified employee reviews, compare real salary ranges, and check labor compliance before you accept an offer.">
+  <meta name="theme-color" content="#120f0c">
+  <meta property="og:title" content="Salinto | Know your worth before you sign the offer">
+  <meta property="og:description" content="Verified reviews, real salary ranges, and labor compliance checks from people who worked there.">
+  <meta property="og:image" content="{% static 'images/landing/hero-1.jpg' %}">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a2620'/%3E%3Crect x='5' y='6' width='9' height='9' rx='2' fill='%23f97316'/%3E%3Crect x='18' y='6' width='9' height='9' rx='2' fill='%23fb923c'/%3E%3Crect x='5' y='17' width='9' height='9' rx='2' fill='%23ea580c'/%3E%3Crect x='18' y='17' width='9' height='9' rx='2' fill='%23fdba74'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="{% static 'images/landing/hero-1.jpg' %}">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+<body class="overflow-x-hidden bg-ink-950 font-body text-cream-100">
+  <a href="#reviews" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink-950">Skip to content</a>
+
+  <!-- ============================================================
+       Floating glass navbar
+       ============================================================ -->
+  <header class="absolute inset-x-0 top-0 z-50">
+    <div class="relative mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-5 py-5 md:px-8">
+      <!-- Brand -->
+      <a href="{% url 'landing:landing' %}" class="flex items-center gap-3" aria-label="Salinto home">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink-900/70 ring-1 ring-white/15 backdrop-blur">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="5" y="6" width="9" height="9" rx="2" fill="#f97316"/>
+            <rect x="18" y="6" width="9" height="9" rx="2" fill="#fb923c"/>
+            <rect x="5" y="17" width="9" height="9" rx="2" fill="#ea580c"/>
+            <rect x="18" y="17" width="9" height="9" rx="2" fill="#fdba74"/>
+          </svg>
+        </span>
+        <span class="font-display text-xl font-semibold tracking-tight text-white">Sal<span class="text-orange-400">into</span></span>
+        <span class="hidden rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:inline-block">Beta</span>
+      </a>
+
+      <!-- Center glass pill -->
+      <nav class="glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 lg:flex" aria-label="Primary">
+        <a href="#reviews" class="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">Company Reviews</a>
+        <a href="#salaries" class="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">Salary Insights</a>
+        <a href="#compliance" class="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">Labor Compliance</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="{% url 'login:login' %}" class="rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 active:translate-y-px">Sign in</a>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="glass grid h-11 w-11 place-items-center rounded-full text-white transition hover:bg-white/10">
+          <span class="flex flex-col gap-[5px]" aria-hidden="true">
+            <span class="block h-0.5 w-5 rounded-full bg-current"></span>
+            <span class="block h-0.5 w-5 rounded-full bg-current"></span>
+            <span class="block h-0.5 w-5 rounded-full bg-current"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" data-mobile-menu class="glass mx-4 hidden rounded-3xl bg-ink-950/85 p-4 shadow-2xl lg:hidden">
+      <nav class="flex flex-col" aria-label="Mobile">
+        <a href="#reviews" class="rounded-2xl px-4 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">Company Reviews</a>
+        <a href="#salaries" class="rounded-2xl px-4 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">Salary Insights</a>
+        <a href="#compliance" class="rounded-2xl px-4 py-3 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">Labor Compliance</a>
+        <div class="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
+          <a href="{% url 'login:login' %}" class="rounded-full bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-orange-600">Sign in</a>
+          <a href="{% url 'register:register' %}" class="rounded-full border border-white/20 px-4 py-3 text-center text-sm font-medium text-white transition hover:bg-white/10">Create an account</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Full-viewport editorial hero
+       ============================================================ -->
+  <section class="relative min-h-[100dvh] overflow-hidden">
+    <div class="absolute inset-0" aria-hidden="true">
+      <div class="hero-slide is-active" data-hero-slide>
+        <img src="{% static 'images/landing/hero-1.jpg' %}" alt="" fetchpriority="high">
+      </div>
+      <div class="hero-slide" data-hero-slide>
+        <img src="{% static 'images/landing/hero-2.jpg' %}" alt="" loading="lazy">
+      </div>
+      <div class="hero-slide" data-hero-slide>
+        <img src="{% static 'images/landing/hero-3.jpg' %}" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-900/50 to-black/40"></div>
+    <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 via-black/20 to-transparent" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1400px] flex-col justify-end px-5 pb-12 pt-28 md:px-8 md:pb-16">
+      <div class="mx-auto w-full max-w-4xl text-center">
+        <p class="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-orange-300/90">Workplace transparency for the Philippines</p>
+        <h1 class="font-display text-[2.65rem] leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <span class="block pb-2 font-serif text-[1.06em] font-normal italic leading-[1.14] text-cream-50">Know your <span class="relative inline-block">worth<span class="absolute -bottom-1 left-0 h-[6px] w-full rounded-full bg-orange-500/90" aria-hidden="true"></span></span></span>
+          <span class="block font-bold">before you sign the offer.</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">Verified reviews, real salary ranges, and labor compliance checks from people who worked there.</p>
+
+        <div class="mt-9 flex justify-center">
+          <a href="{% url 'home:home' %}" class="group inline-flex items-center gap-4 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-base font-semibold text-ink-950 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.9)] transition hover:bg-cream-50 active:translate-y-px sm:pl-7">
+            Explore Companies
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-orange-500 text-white transition group-hover:bg-orange-600">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Slide indicators -->
+      <div class="mt-10 flex items-center justify-center gap-2" role="group" aria-label="Choose hero photo">
+        <button type="button" data-hero-bar class="hero-bar relative h-1.5 w-10 overflow-hidden rounded-full bg-white/25 transition hover:bg-white/40 sm:w-12" aria-label="Show photo 1"><span class="hero-bar-fill absolute inset-y-0 left-0 rounded-full"></span></button>
+        <button type="button" data-hero-bar class="hero-bar relative h-1.5 w-10 overflow-hidden rounded-full bg-white/25 transition hover:bg-white/40 sm:w-12" aria-label="Show photo 2"><span class="hero-bar-fill absolute inset-y-0 left-0 rounded-full"></span></button>
+        <button type="button" data-hero-bar class="hero-bar relative h-1.5 w-10 overflow-hidden rounded-full bg-white/25 transition hover:bg-white/40 sm:w-12" aria-label="Show photo 3"><span class="hero-bar-fill absolute inset-y-0 left-0 rounded-full"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Rotating feature deck
+       ============================================================ -->
+  <section id="reviews" class="relative overflow-hidden py-24 md:py-32">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-orange-400">Fresh from the community</p>
+        <h2 class="mt-4 font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">Real talk, on the record.</h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-cream-100/65">Reviews, pay bands, and compliance checks written by people who worked there.</p>
+      </div>
+    </div>
+
+    <div class="marquee mt-12 overflow-hidden" data-reveal style="--reveal-delay: 120ms; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          {% include "landing/partials/landing_deck_cards.html" %}
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          {% include "landing/partials/landing_deck_cards.html" %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Salary insights
+       ============================================================ -->
+  <section id="salaries" class="border-t border-white/10 py-24 md:py-32">
+    <div class="mx-auto grid max-w-[1400px] items-start gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <h2 class="font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">The range is the whole conversation.</h2>
+        <p class="mt-5 max-w-md text-base leading-relaxed text-cream-100/65">Pay reports are grouped by role, company, and city, so you can compare an offer against what people actually earn.</p>
+        <ul class="mt-8 space-y-4 text-sm text-cream-100/75">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-orange-500/15 text-[11px] text-orange-300" aria-hidden="true">&#10003;</span>
+            Monthly base pay, not annualized guesses
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-orange-500/15 text-[11px] text-orange-300" aria-hidden="true">&#10003;</span>
+            13th month and allowances kept separate
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-orange-500/15 text-[11px] text-orange-300" aria-hidden="true">&#10003;</span>
+            Anonymous by default, verified by employment
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal style="--reveal-delay: 120ms">
+        <div class="rounded-3xl border border-white/10 bg-ink-900 p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-semibold text-white">Recent salary reports</h3>
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-cream-100/60">{{ salary_count }} reports</span>
+          </div>
+
+          <div class="mt-2 divide-y divide-white/10">
+            {% for row in salary_rows %}
+            <div class="flex items-center justify-between gap-4 py-4">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-cream-100">{{ row.job_title }}</p>
+                <p class="truncate text-xs text-cream-100/45">{{ row.company__name }}{% if row.company__location %} · {{ row.company__location }}{% endif %}</p>
+              </div>
+              <p class="shrink-0 text-right font-display text-lg font-semibold text-orange-300">&#8369;{{ row.avg_salary|floatformat:0|intcomma }}<span class="block text-[10px] font-medium uppercase tracking-wide text-cream-100/40">avg / month</span></p>
+            </div>
+            {% empty %}
+            <p class="py-6 text-sm text-cream-100/50">Salary reports will appear here as employees submit them.</p>
+            {% endfor %}
+          </div>
+
+          <p class="mt-4 text-xs text-cream-100/40">{{ company_count }} companies tracked · {{ review_count }} employee reviews</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Labor compliance
+       ============================================================ -->
+  <section id="compliance" class="border-t border-white/10 py-24 md:py-32">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">Read the fine print before you accept.</h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-cream-100/65">Compliance signals are checked against Philippine labor standards and flagged by the people who worked there.</p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl bg-cream-50 p-7 text-ink-900 md:col-span-2" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold text-ink-900/45">Compliance snapshot</p>
+              <h3 class="mt-2 font-display text-2xl font-semibold">Bayanihan BPO Solutions</h3>
+            </div>
+            <span class="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-semibold text-emerald-700">Preview</span>
+          </div>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+            <li class="flex items-center gap-3 rounded-2xl bg-ink-900/5 px-4 py-3 text-sm font-medium"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs text-white" aria-hidden="true">&#10003;</span>SSS contributions</li>
+            <li class="flex items-center gap-3 rounded-2xl bg-ink-900/5 px-4 py-3 text-sm font-medium"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs text-white" aria-hidden="true">&#10003;</span>PhilHealth</li>
+            <li class="flex items-center gap-3 rounded-2xl bg-ink-900/5 px-4 py-3 text-sm font-medium"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs text-white" aria-hidden="true">&#10003;</span>Pag-IBIG</li>
+            <li class="flex items-center gap-3 rounded-2xl bg-ink-900/5 px-4 py-3 text-sm font-medium"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs text-white" aria-hidden="true">&#10003;</span>13th month pay</li>
+          </ul>
+          <p class="mt-5 text-xs text-ink-900/45">A sample of the report every company profile carries.</p>
+        </article>
+
+        <div class="grid gap-5">
+          <article class="rounded-3xl border border-white/10 bg-ink-900 p-7" data-reveal style="--reveal-delay: 90ms">
+            <p class="text-[11px] font-semibold text-orange-300/80">Night differential</p>
+            <h3 class="mt-3 font-display text-xl font-semibold text-white">Premium pay, verified</h3>
+            <p class="mt-2 text-sm leading-relaxed text-cream-100/60">Night shift premiums are checked against the Labor Code, not just promised in the offer letter.</p>
+          </article>
+          <article class="rounded-3xl border border-orange-500/30 bg-gradient-to-br from-orange-500/20 via-ink-800 to-ink-800 p-7" data-reveal style="--reveal-delay: 180ms">
+            <p class="text-[11px] font-semibold text-orange-200/80">Something off?</p>
+            <h3 class="mt-3 font-display text-xl font-semibold text-white">Report a violation</h3>
+            <p class="mt-2 text-sm leading-relaxed text-cream-100/60">Missing contributions or unpaid benefits go straight to moderation.</p>
+            <a href="{% url 'login:login' %}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-200 transition hover:text-white">Start a report <span aria-hidden="true">&#8594;</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Voices
+       ============================================================ -->
+  <section class="border-t border-white/10 bg-ink-900 py-24 md:py-28">
+    <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7" data-reveal>
+        <h2 class="font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">People check before they sign.</h2>
+        <figure class="mt-8">
+          <blockquote class="font-serif text-2xl italic leading-[1.45] text-cream-100 md:text-3xl">&ldquo;I checked the salary range here before my final interview. I walked in knowing what to ask for, and I got it.&rdquo;</blockquote>
+          <figcaption class="mt-5 text-sm text-cream-100/55">Mika S. - Product Designer, Maynilad Cloud Innovations</figcaption>
+        </figure>
+      </div>
+      <div class="grid gap-8 lg:col-span-5" data-reveal style="--reveal-delay: 120ms">
+        <figure class="border-t border-white/10 pt-6">
+          <blockquote class="text-base leading-relaxed text-cream-100/75">&ldquo;The compliance notes saved me. I found out the night differential was missing before I signed.&rdquo;</blockquote>
+          <figcaption class="mt-3 text-sm text-cream-100/45">Paolo R. - QA Analyst, Archipelago Fintech Systems</figcaption>
+        </figure>
+        <figure class="border-t border-white/10 pt-6">
+          <blockquote class="text-base leading-relaxed text-cream-100/75">&ldquo;Finally, reviews that read like people, not press releases.&rdquo;</blockquote>
+          <figcaption class="mt-3 text-sm text-cream-100/45">Andrea L. - HR Associate, Lantawan Agri Corp</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Final call to action
+       ============================================================ -->
+  <section class="relative overflow-hidden py-28 md:py-36">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[120px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-5 text-center md:px-8" data-reveal>
+      <h2 class="font-display text-4xl font-semibold tracking-tight text-white md:text-6xl">Your next offer deserves a second opinion.</h2>
+      <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-cream-100/65">Join the people who check before they sign.</p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="{% url 'home:home' %}" class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-orange-500 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-orange-600 active:translate-y-px sm:w-auto">
+          Explore Companies
+          <span class="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition group-hover:bg-white/25">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="{% url 'register:register' %}" class="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-7 py-3.5 text-base font-medium text-white transition hover:bg-white/10 sm:w-auto">Create an account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="border-t border-white/10 bg-ink-950 py-14">
+    <div class="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 md:px-8 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xs">
+        <a href="{% url 'landing:landing' %}" class="flex items-center gap-3" aria-label="Salinto home">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink-900 ring-1 ring-white/15">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="5" y="6" width="9" height="9" rx="2" fill="#f97316"/>
+              <rect x="18" y="6" width="9" height="9" rx="2" fill="#fb923c"/>
+              <rect x="5" y="17" width="9" height="9" rx="2" fill="#ea580c"/>
+              <rect x="18" y="17" width="9" height="9" rx="2" fill="#fdba74"/>
+            </svg>
+          </span>
+          <span class="font-display text-lg font-semibold tracking-tight text-white">Sal<span class="text-orange-400">into</span></span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-cream-100/50">Workplace transparency for the Philippines.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-10 sm:gap-16">
+        <div>
+          <p class="text-sm font-semibold text-cream-100">Explore</p>
+          <ul class="mt-4 space-y-3 text-sm text-cream-100/55">
+            <li><a href="#reviews" class="transition hover:text-white">Company Reviews</a></li>
+            <li><a href="#salaries" class="transition hover:text-white">Salary Insights</a></li>
+            <li><a href="#compliance" class="transition hover:text-white">Labor Compliance</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-cream-100">Account</p>
+          <ul class="mt-4 space-y-3 text-sm text-cream-100/55">
+            <li><a href="{% url 'login:login' %}" class="transition hover:text-white">Sign in</a></li>
+            <li><a href="{% url 'register:register' %}" class="transition hover:text-white">Create an account</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-[1400px] border-t border-white/10 px-5 pt-6 text-xs text-cream-100/35 md:px-8">
+      &copy; 2026 Salinto. Built for Filipino job seekers.
+    </div>
+  </footer>
+
+  <script src="{% static 'js/landing.js' %}"></script>
+</body>
+</html>

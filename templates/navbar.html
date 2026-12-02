@@ -21,7 +21,7 @@
     <a href="{% url 'home:home' %}" class="sal-nav-link {% if request.resolver_match.app_name == 'home' and request.resolver_match.url_name == 'home' %}active{% endif %}">
       Directory
     </a>
-    <a href="{% url 'home:compare' %}" class="sal-nav-link {% if request.resolver_match.app_name == 'home' and request.resolver_match.url_name == 'compare' %}active{% endif %}">
+    <a href="{% url 'compare:compare' %}" class="sal-nav-link {% if request.resolver_match.app_name == 'home' and request.resolver_match.url_name == 'compare' %}active{% endif %}">
       Compare
     </a>
     <a href="{% url 'profiles:profile' %}" class="sal-nav-link {% if request.resolver_match.app_name == 'profiles' %}active{% endif %}">

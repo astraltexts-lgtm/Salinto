@@ -2,10 +2,12 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.views.decorators.cache import never_cache
 
 from .forms import LoginForm
 
 
+@never_cache
 def login_view(request):
     """Handles the Login screen: authenticate an existing user."""
     if request.user.is_authenticated:

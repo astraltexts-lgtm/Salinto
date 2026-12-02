@@ -46,9 +46,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
+    'landing',
     'login',
     'register',
     'home',
+    'company_detail',
+    'compare',
     'profiles',
     'user_settings',
 ]
